@@ -1,0 +1,27 @@
+// Add this to your ~/.openclaw/openclaw.json under "messages"
+// This enables native ElevenLabs TTS for Telegram voice notes.
+//
+// "auto" modes:
+//   "off"     - no automatic TTS
+//   "always"  - every response becomes a voice note
+//   "inbound" - respond with voice when user sends a voice message
+//   "tagged"  - only when agent includes [[audio_as_voice]] tag
+//
+// "provider" options: "elevenlabs", "openai", "edge"
+{
+  "messages": {
+    "tts": {
+      "auto": "inbound",
+      "provider": "elevenlabs",
+      "elevenlabs": {
+        "apiKey": "YOUR_ELEVENLABS_API_KEY",
+        "voiceId": "21m00Tcm4TlvDq8ikWAM",
+        "modelId": "eleven_turbo_v2_5",
+        "voiceSettings": {
+          "stability": 0.5,
+          "similarityBoost": 0.75
+        }
+      }
+    }
+  }
+}
